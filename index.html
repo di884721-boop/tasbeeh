@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سبحة إلكترونية</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f4f4f4;
+    margin-top:50px;
+}
+.container{
+    background:white;
+    width:90%;
+    max-width:400px;
+    margin:auto;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+.counter{
+    font-size:50px;
+    margin:20px;
+    color:#2e7d32;
+}
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:5px;
+}
+.tasbeeh{
+    background:#2e7d32;
+    color:white;
+}
+.reset{
+    background:#d32f2f;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>سبحة إلكترونية</h1>
+
+    <h3>سبحان الله</h3>
+
+    <div class="counter" id="count">0</div>
+
+    <button class="tasbeeh" onclick="increaseCount()">
+        تسبيح
+    </button>
+
+    <button class="reset" onclick="resetCount()">
+        تصفير
+    </button>
+</div>
+
+<script>
+let count = 0;
+
+function increaseCount(){
+    count++;
+    document.getElementById("count").innerText = count;
+}
+
+function resetCount(){
+    count = 0;
+    document.getElementById("count").innerText = count;
+}
+</script>
+
+</body>
+      </html>
