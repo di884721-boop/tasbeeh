@@ -3,79 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سبحة إلكترونية</title>
+<title>نور الذكر</title>
 
 <style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
 body{
-    font-family: Arial, sans-serif;
-    text-align:center;
-    background:#f4f4f4;
-    margin-top:50px;
+background:#f5f7f5;
 }
-.container{
-    background:white;
-    width:90%;
-    max-width:400px;
-    margin:auto;
-    padding:20px;
-    border-radius:15px;
-    box-shadow:0 0 10px rgba(0,0,0,0.2);
+
+header{
+background:#1f7a4d;
+color:white;
+padding:20px;
+text-align:center;
 }
+
+header h1{
+margin-bottom:10px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+padding:15px;
+justify-content:center;
+}
+
+nav button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#1f7a4d;
+color:white;
+cursor:pointer;
+}
+
+section{
+display:none;
+padding:20px;
+background:white;
+margin:15px;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.active{
+display:block;
+}
+
 .counter{
-    font-size:50px;
-    margin:20px;
-    color:#2e7d32;
+font-size:50px;
+text-align:center;
+margin:20px 0;
+color:#1f7a4d;
 }
-button{
-    padding:15px 30px;
-    font-size:20px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    margin:5px;
+
+.bigbtn{
+width:100%;
+padding:15px;
+font-size:20px;
+border:none;
+border-radius:12px;
+margin-top:10px;
+background:#1f7a4d;
+color:white;
 }
-.tasbeeh{
-    background:#2e7d32;
-    color:white;
-}
+
 .reset{
-    background:#d32f2f;
-    color:white;
+background:#c62828;
+}
+
+ul{
+padding-right:20px;
+line-height:2;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-    <h1>سبحة إلكترونية</h1>
+<header>
+<h1>نور الذكر</h1>
+<p>سبحة إلكترونية وأذكار يومية</p>
+</header>
 
-    <h3>سبحان الله</h3>
+<nav>
+<button onclick="showPage('home')">الرئيسية</button>
+<button onclick="showPage('tasbeeh')">السبحة</button>
+<button onclick="showPage('morning')">أذكار الصباح</button>
+<button onclick="showPage('evening')">أذكار المساء</button>
+<button onclick="showPage('dua')">الأدعية</button>
+</nav>
 
-    <div class="counter" id="count">0</div>
+<section id="home" class="active">
+<h2>مرحباً بك في نور الذكر</h2>
+<p>
+اجعل لسانك رطباً بذكر الله تعالى.
+</p>
+</section>
 
-    <button class="tasbeeh" onclick="increaseCount()">
-        تسبيح
-    </button>
+<section id="tasbeeh">
+<h2>السبحة الإلكترونية</h2>
 
-    <button class="reset" onclick="resetCount()">
-        تصفير
-    </button>
-</div>
+<div class="counter" id="count">0</div>
+
+<button class="bigbtn" onclick="increaseCount()">تسبيح</button>
+
+<button class="bigbtn reset" onclick="resetCount()">تصفير</button>
+
+</section>
+<section id="morning">
+<h2>أذكار الصباح</h2>
+
+<ul>
+<li>أصبحنا وأصبح الملك لله رب العالمين.</li>
+<li>اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.</li>
+<li>رضيت بالله رباً وبالإسلام ديناً وبمحمد ﷺ نبياً.</li>
+<li>اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً.</li>
+<li>سبحان الله وبحمده 100 مرة.</li>
+</ul>
+
+</section>
+
+<section id="evening">
+<h2>أذكار المساء</h2>
+
+<ul>
+<li>أمسينا وأمسى الملك لله رب العالمين.</li>
+<li>اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.</li>
+<li>رضيت بالله رباً وبالإسلام ديناً وبمحمد ﷺ نبياً.</li>
+<li>أعوذ بكلمات الله التامات من شر ما خلق.</li>
+<li>سبحان الله وبحمده 100 مرة.</li>
+</ul>
+
+</section>
+
+<section id="dua">
+<h2>أدعية مختارة</h2>
+
+<ul>
+<li>ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.</li>
+<li>رب اشرح لي صدري ويسر لي أمري.</li>
+<li>اللهم اغفر لي ولوالدي وللمؤمنين والمؤمنات.</li>
+<li>اللهم إني أسألك العفو والعافية.</li>
+<li>اللهم أصلح لي ديني الذي هو عصمة أمري.</li>
+</ul>
+
+</section>
 
 <script>
-let count = 0;
+
+function showPage(id){
+document.querySelectorAll("section").forEach(sec=>{
+sec.classList.remove("active");
+});
+document.getElementById(id).classList.add("active");
+}
+
+let count=localStorage.getItem("tasbeehCount") || 0;
+
+document.getElementById("count").innerText=count;
 
 function increaseCount(){
-    count++;
-    document.getElementById("count").innerText = count;
+count++;
+document.getElementById("count").innerText=count;
+localStorage.setItem("tasbeehCount",count);
 }
 
 function resetCount(){
-    count = 0;
-    document.getElementById("count").innerText = count;
+count=0;
+document.getElementById("count").innerText=count;
+localStorage.setItem("tasbeehCount",count);
 }
+
 </script>
 
 </body>
-      </html>
+    </html>
